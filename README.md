@@ -47,7 +47,7 @@ r.vrs.enablesoftware=1; def 0 test
 r.ngx.dlss.sharpness=0.5; def 0 test
 r.tonemapper.sharpen=0; 0,0.5,1,2 def -1 test
 
-;info lightfunctionatlas test
+;info lightfunctionatlas test (add under base config)
 r.deferred.useslightfunctionatlas=1; def 0 test
 r.lightfunctionatlas.format=1; 0 for performance def 0 test
 r.lightfunctionatlas.maxlightcount=-1; experimental def -1
