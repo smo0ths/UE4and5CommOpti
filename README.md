@@ -1,4 +1,4 @@
-## updated 12/1/2026 ✂ 📋 🌀 :ramen: v1.8.6
+## updated 12/6/2026 ✂ 📋 🌀 :ramen: v1.8.7
 
 #### quality ue4/5 config and for reference/customization/optimization/learning
 
@@ -12,35 +12,33 @@
 
 #### you may need/want to uncomment ray tracing main/test 1 for various reasons
 
-#### green fringing with r.water.singlelayer.reflection=3(ssr) can be mitigated with r.scenecolorformat=4 or r.water.singlelayer.reflection=1 or 2
-
 ---
 
 ```ini
 ;info vram and ram customize (add under base config)
-;r.rendertargetpoolmin=400; 200,300,350,400,1000 to lower vram usage def 200
 ;r.streaming.dropmips=0; 1 to lower vram usage def 0 test
 ;r.virtualtexturereducedmemory=1; 1 to lower vram usage def 0 test
-;r.vt.poolsizescale=1.5; 0.4,0.6,0.8,1,1.5,2 to lower vram usage
+r.rendertargetpoolmin=400; 200,300,350,400,1000 to lower vram usage def 200
 r.streaming.maxtempmemoryallowed=50; 50,75,100 to lower ram usage def 50
-r.streaming.poolsize=3000; 400,600,800,1000,2000,3000 to lower vram usage
+r.streaming.poolsize=2000; 400,600,800,1000,2000,3000 to lower vram usage def 1000
+r.vt.poolsizescale=1; 0.4,0.6,0.8,1,1.5,2 to lower vram usage def 1
 
 ;info match values (add under base config)
-perfindexvalues_resolutionquality=50 50 50 50 50; 33,50,59,67,77,100
+perfindexvalues_resolutionquality=50 50 50 50 50; 33,50,59,67,77,100 def 50 71 87 100 100
 r.mipmaplodbias=0; additional keep def 0
-r.ngx.dlss.quality=-1; -2,-1,0,1,2 ultra performance,performance,balanced,quality,ultra quality
-sg.resolutionquality=50; 33,50,59,67,77,100
+r.ngx.dlss.quality=-1; -2,-1,0,1,2 ultra performance,performance,balanced,quality,ultra quality def -1
+sg.resolutionquality=50; 33,50,59,67,77,100 def 100
 
 ;info can cause crash or break things in some games test (add under base config)
 ;fx.niagara.asyncgputrace.hwraytraceenabled=0; def 1 test
 ;r.discardunusedquality=1; def 0 test
 ;r.heterogeneousvolumes=1; def 1 test
-;r.screenpercentage=50; 33,50,59,67,77,100
+;r.screenpercentage=50; 33,50,59,67,77,100 def 100
 ;r.supportdepthonlyindexbuffers=0; def 1 test
 ;r.supportreversedindexbuffers=0; def 1 test
 r.allowstaticlighting=0; def 1
 r.hzbocclusion=0; def 0
-r.ngx.dlss.denoisermode=0; ray reconstruction test
+r.ngx.dlss.denoisermode=0; ray reconstruction def 0 test
 r.vrs.enablesoftware=1; def 0 test
 
 ;info sharpness test (add under base config)
@@ -67,7 +65,7 @@ r.volumetricfog.useslightfunctionatlas=1; def 1 test
 ;r.aoapplytostaticindirect=0; def 0 test
 ;r.aoglobaldistancefieldcachemostlystaticseparately=1; def 1
 ;r.aoglobaldistancefieldrepresentheightfields=1; def 1
-;r.aoheightfieldocclusion=0; test
+;r.aoheightfieldocclusion=1; def 1 test
 ;r.aoviewfadedistancescale=0.7; def 0.7
 ;r.defaultfeature.ambientocclusion=1; def 1
 ;r.defaultfeature.ambientocclusionstaticfraction=0; def 1 test
@@ -85,19 +83,19 @@ r.lumen.screenprobegather.shortrangeao=0; def 1 test
 
 ;info vsm main test (add under base config)
 r.shadow.nanite=1; def 1 test
+r.shadow.nanitelodbias=0; 2,1,0 for performance def 1 test
 r.shadow.virtual.enable=1; 0 for performance def 1
 r.shadow.virtual.forceonlyvirtualshadowmaps=1; def 1
-r.shadow.virtual.nonnanite.projectenabled=1; def 1 test
 r.shadow.virtual.nonnanitevsm=1; def 1 test
 r.water.singlelayer.depthprepass=1; def 1
 r.water.singlelayer.shaderssupportvsmfiltering=0; def 0 test
 r.water.singlelayer.vsmfiltering=0; def 0 test
 
 ;info shadow main test (add under base config)
-r.contactshadows.overrideshadowcastingintensity=50; def -1 test
+r.contactshadows.overrideshadowcastingintensity=-1; 50 def -1 test
 r.dfdistancescale=1; def 1 test
 r.dfshadowquality=3; 0,1,2,3 for performance def 3 test
-r.shadow.csm.maxcascades=4; 2,4,10 for performance
+r.shadow.csm.maxcascades=4; 2,4,10 for performance def 10
 r.shadow.csm.transitionscale=1; 0.8,1,2 def 1 test
 r.shadow.distancescale=1; 0.8,0.85,0.9,1,2 for performance def 1
 r.shadow.maxcsmresolution=1024; 1024,2048,4096 for performance def 2048
@@ -106,36 +104,37 @@ r.shadow.preshadowresolutionfactor=0.5; 0.5,1 for performance def 1
 r.shadow.radiusthreshold=0.02; 0.06,0.05,0.04,0.03,0.02,0.01 for performance def 0.01 test
 r.shadowquality=5; 3,4,5 for performance def 5 test
 
-;info ray tracing lumen HWRT and SWRT test (add under base config)
+;info ray tracing lumen nanite HWRT SWRT test (add under base config)
 r.lumen.diffuseindirect.allow=1; def 1
 r.lumen.reflections.allow=1; def 1 test
 r.lumen.tracemeshsdfs.allow=1; 0 for performance def 1 test
-;info ray tracing lumen HWRT and SWRT test
-r.lumen.hardwareraytracing=0; 0 for performance def 0 test
-;info ray tracing lumen HWRT and SWRT test
-r.lumen.radiancecache.hardwareraytracing=1; def 1 test
-r.lumen.reflections.hardwareraytracing=1; def 1 test
-r.lumen.screenprobegather.hardwareraytracing=1; def 1 test
-r.lumen.translucencyvolume.hardwareraytracing=1; def 1 test
-r.lumenscene.directlighting.hardwareraytracing=1; def 1 test
-r.lumenscene.radiosity.hardwareraytracing=1; def 1 test
-;info ray tracing lumen HWRT and SWRT test
+r.nanite.raytracing=0; def 1 test
+;
+r.lumen.hardwareraytracing=1; 1 for performance def 0
+;
+r.lumen.radiancecache.hardwareraytracing=1; def 1
+r.lumen.reflections.hardwareraytracing=1; def 1
+r.lumen.screenprobegather.hardwareraytracing=1; def 1
+r.lumen.translucencyvolume.hardwareraytracing=0; def 1
+r.lumenscene.directlighting.hardwareraytracing=1; def 1
+r.lumenscene.radiosity.hardwareraytracing=1; def 1
+;
 r.lumen.screenprobegather=1; def 1 test
 r.lumenscene.directlighting=1; def 1 test
-r.lumenscene.farfield=0; def 0 test
+r.lumenscene.farfield=0; 0 for performance def 0 test
 r.lumenscene.radiosity=1; 0 for performance def 1 test
-;info ray tracing lumen HWRT and SWRT test
-r.lumen.radiancecache.hardwareraytracing.retrace.farfield=1; def 1 test
-r.lumen.reflections.hardwareraytracing.retrace.farfield=1; def 1 test
-r.lumen.screenprobegather.hardwareraytracing.retrace.farfield=1; def 1 test
-r.lumenscene.directlighting.hardwareraytracing.farfield=1; def 1 test
-r.lumenscene.farfield.maxtracedistance=100000; 100000,500000,1000000 is 1km,5km,10km def 1000000 test
-;info ray tracing lumen HWRT and SWRT test
-r.raytracing.scene.buildmode=1; def 1 test
+;
+r.lumen.radiancecache.hardwareraytracing.retrace.farfield=0; def 1
+r.lumen.reflections.hardwareraytracing.retrace.farfield=0; def 1
+r.lumen.screenprobegather.hardwareraytracing.retrace.farfield=0; def 1
+r.lumenscene.directlighting.hardwareraytracing.farfield=0; def 1
+r.lumenscene.farfield.maxtracedistance=100000; 100000,300000,500000,1000000 is 1km,3km,5km,10km def 1000000 test
+;
+r.raytracing.scene.buildmode=1; def 1
 
 ;info ray tracing main test (add under base config)
-;r.raytracing.enable=0; 0 disables lumen hardwareraytracing and can hide custom effect piplines test
-;r.raytracing=0; 0 disables lumen hardwareraytracing and can hide custom effect piplines test
+;r.raytracing.enable=0; 0 disables lumen hardwareraytracing and can hide custom effect piplines def 1 test
+;r.raytracing=0; 0 disables lumen hardwareraytracing and can hide custom effect piplines def 0 test
 
 ;info ray tracing test 1 (add under base config)
 ;r.raytracing.enableingame=0; def 1
@@ -143,71 +142,71 @@ r.raytracing.scene.buildmode=1; def 1 test
 ;r.raytracing.forceallraytracingeffects=0; def -1
 
 ;info ray tracing test 2 (add under base config)
-;r.raytracing.geometry.geometrycache=1; def 1
-;r.raytracing.geometry.instancedstaticmeshes=0; def 1 test
-;r.raytracing.geometry.nanite.minmeshsize=-1; 1,-1 test
-;r.raytracing.geometry.naniteproxies.wpo=0; def 1 test
-;r.raytracing.geometry.proceduralmeshes=0; def 1 test
-;r.raytracing.geometry.skeletalmeshes.lodbias=2; def 0 test
-;r.raytracing.geometry.skeletalmeshes=0; def 1 test
-;r.raytracing.geometry.splinemeshes=0; def 1 test
-;r.raytracing.geometry.staticmeshes.wpo.culling=1; def 1
-;r.raytracing.geometry.staticmeshes.wpo=1; def 1
-;r.raytracing.instancedstaticmeshes=0; def 1 test
-r.raytracing.dynamicgeometry.maxupdateprimitivesperframe=20000; 10000,20000,30000 test
+r.raytracing.geometry.landscape=1; def 1 test
+r.raytracing.geometry.skeletalmeshes.lodbias=2; def 0 test
+r.raytracing.geometry.skeletalmeshes=1; def 1 test
+r.raytracing.geometry.staticmeshes=1; def 1 test
+r.meshcardrepresentation.skeletalmesh=0; def 1 test
+
+;info ray tracing test 3 (add under base config)
+;r.raytracing.shadows.lodtransitionend=5000; def 5000
+;r.raytracing.shadows.lodtransitionstart=4000; def 4000
+;r.raytracing.shadows.maxbatchsize=8; def 8
+r.distancefields.supportevenifhardwareraytracingsupported=1; def 1 test
+r.hairstrands.raytracing=0; 0 for performance def 1
+r.heterogeneousvolumes.hardwareraytracing=0; def 0
+r.lumen.hardwareraytracing.lightingmode=0; 0,1,2,3 hit lighting def 0 test
+r.lumen.reflections.hardwareraytracing.translucent.refraction.enableforproject=0; 0 for performance def 1 test
+r.lumen.screenprobegather.shortrangeao.hardwareraytracing=0; def 0
+r.manylights.hardwareraytracing=0; def 1
+r.raytracing.culling.angle=1; 1,0.75,0.5 def 1 test
+r.raytracing.culling.maxobjectradius=15000; 10000,15000,25000 def 10000 test
+r.raytracing.culling.radius=15000; 10000,15000,30000 100m,150m,300m def 30000 test
+r.raytracing.culling.startradius=1500; 1000,1500,4000 def 1000 test
+r.raytracing.culling.usedistancetobox=1; 0,1 def 1 test
+r.raytracing.culling=3; 3,2,1 for performance def 3 test
+r.raytracing.dynamicgeometry.maxupdateprimitivesperframe=20000; 10000,20000,30000 def -1 test
 r.raytracing.dynamicgeometry.prioritybasedupdate=1; def 0 test
+r.raytracing.dynamicgeometrylastrendertimeupdatedistance=3000; def 5000 test
+r.raytracing.enablematerials=1; def 1
 r.raytracing.excludedecals=1; def 0 test
 r.raytracing.excludetranslucent=1; def 0 test
 r.raytracing.geometry.cable=0; def 1 test
-r.raytracing.geometry.geometrycollection.wpo=0; test
+r.raytracing.geometry.geometrycache=0; def 1 test
+r.raytracing.geometry.geometrycollection.wpo=0; 0 for performance def 1 test
 r.raytracing.geometry.geometrycollection=0; def 0 test
+r.raytracing.geometry.instancedstaticmeshes=1; def 1
 r.raytracing.geometry.landscape.fractionallodupdatethreshold=0.3; 0.3 def 0 test
 r.raytracing.geometry.landscape.lodsupdateeveryframe=-1; def 0 test
-r.raytracing.geometry.landscape=1; def 1 test
+r.raytracing.geometry.nanite.minmeshsize=100; 200,150,100 def 100 test
+r.raytracing.geometry.naniteproxies.wpo=0; 0 for performance def 1 test
+r.raytracing.geometry.naniteproxies=1; def 1
 r.raytracing.geometry.niagarameshes=0; def 1 test
 r.raytracing.geometry.niagararibbons=0; def 1 test
 r.raytracing.geometry.niagarasprites=0; def 1 test
+r.raytracing.geometry.proceduralmeshes=0; def 1 test
+r.raytracing.geometry.splinemeshes=0; def 1 test
+r.raytracing.geometry.staticmeshes.wpo.culling=1; def 1
 r.raytracing.geometry.staticmeshes.wpo.cullingradius=5000; def 12000
-r.raytracing.geometry.staticmeshes=1; def 1 test
+r.raytracing.geometry.staticmeshes.wpo=0; def 1
 r.raytracing.geometry.text=0; def 1 test
+r.raytracing.instancedstaticmeshes=1; def 1
+r.raytracing.lightfunction=1; def 1
+r.raytracing.nanite.mode=0; 0,1 def 0 test
+r.raytracing.normalbias=0.1; def 0.1
+r.raytracing.shadows.acceptfirsthit=1; def 0 test
+r.raytracing.shadows.enablematerials=0; def 1 test
 r.raytracing.shadows.enabletwosidedgeometry=0; def 1 test
 r.raytracing.shadows.lights.directional=0; def 1 test
 r.raytracing.shadows.lights.point=0; def 1 test
 r.raytracing.shadows.lights.rect=0; def 1 test
 r.raytracing.shadows.lights.spot=0; def 1 test
-
-;info ray tracing test 3 (add under base config)
-r.raytracing.culling.angle=1; 2,1.5,1 def 1 test
-r.raytracing.culling.maxobjectradius=25000; 1,25000,-1 test
-r.raytracing.culling.radius=10000; 0,10000 def 30000 test
-r.raytracing.culling.startradius=4000; test
-r.raytracing.culling.usedistancetobox=0; def 1 test
-r.raytracing.nanite.mode=0; 0,1 def 0 test
-r.raytracing.raytracingproxies.projectenabled=1; def 0 test
-r.raytracing.streaming.boostrequestpriorityforalwaysresidentgeometries=1; test
-r.raytracing.streaming.processalwaysresidentrequestswhenframesarenotrendered=1; test
+r.raytracing.streaming.boostrequestpriorityforalwaysresidentgeometries=1; def 0 test
+r.raytracing.streaming.processalwaysresidentrequestswhenframesarenotrendered=1; def 0 test
 r.raytracing.usetexturelod=1; 0,1 def 0 test
-r.staticmesh.raytracingproxies.lod1maxnumoftriangles=64; def 64 test
 r.staticmesh.raytracingproxies=1; def 1 test
 
 ;info ray tracing test 4 (add under base config)
-r.distancefields.supportevenifhardwareraytracingsupported=1; def 1 test
-r.hairstrands.raytracing=0; def 1
-r.heterogeneousvolumes.hardwareraytracing=0; def 0 test
-r.lumen.hardwareraytracing.lightingmode=0; 0,1,2,3 hit lighting def 0 test
-r.lumen.reflections.hardwareraytracing.translucent.refraction.enableforproject=0; def 1 test
-r.lumen.screenprobegather.shortrangeao.hardwareraytracing=0; def 0
-r.manylights.hardwareraytracing=0; def 1 test
-r.nanite.raytracing=0; test
-
-;info ray tracing test 5 (add under base config)
-;r.lumen.hardwareraytracing.maxiterations=8192; def 8192 test
-;r.raytracing.allowinline=1; def 1 test
-;r.raytracing.allowpipeline=1; def 1 test
-;r.raytracing.enablematerials=1; def 1 test
-;r.raytracing.lightfunction=0; def 1 test
-
-;info ray tracing test 6 (add under base config)
 r.pathtracing=0; def 1 test
 r.raytracing.ambientocclusion=0; def -1
 r.raytracing.excludesky=1; def 1
@@ -221,42 +220,53 @@ r.raytracing.stochasticrectlight=0; def 0
 r.raytracing.translucency=0; def -1
 r.volumetricfog.injectraytracedlights=0; def 0
 
+;info mega lights main test (add under base config)
+;r.megalights.allowed=1; def 1
+;r.megalights.enableforproject=1; def 0 test
+r.megalights.defaultshadowmethod=0; 0,1 for RT,VSM def 0
+r.megalights.frontlayertranslucency.allow=0; 0 for performance def 0 test
+r.megalights.hardwareraytracing.farfield=1; def 0 test
+r.megalights.hardwareraytracing=1; 1 for performance def 1
+r.megalights.softwareraytracing.allow=0; def 0 test
+r.megalights.softwareraytracing=0; def 0 test
+
 ;info mega lights test (add under base config)
-;r.megalights.allowed=1; def 1 test
-;r.megalights.directionallights=1; def 0 test
-;r.megalights.downsamplemode=2; test
-;r.megalights.enableforproject=0; def 0 test
-;r.megalights.firstperson.lightingscale=0;
-;r.megalights.frontlayertranslucency.allow=0; def 0 test
-;r.megalights.frontlayertranslucency.softshadows=0; test
-;r.megalights.frontlayertranslucency.specularonly=1; test
-;r.megalights.frontlayertranslucency.texturedrectlights=0; test
-;r.megalights.hardwareraytracing.endbias=30; 1,30 def 1 test
-;r.megalights.hardwareraytracing.farfield.bias=400; 200,400 def 200 test
-;r.megalights.hardwareraytracing.farfield=0; def 0 test
-;r.megalights.hardwareraytracing=0; def 1 megalights can crash without test
-;r.megalights.lightattenuationfalloff=0.18; 0,0.18,1 test
-;r.megalights.lightpowerdelta.lightfunctions=1; def 0 test
-;r.megalights.numsamplesperpixel=4; def 4 test
-;r.megalights.softwareraytracing.allow=1; def 0 test
-;r.megalights.softwareraytracing=1; def 0 test
-;r.megalights.temporal.historydistancethreshold=0.02; def 0.03 test
-;r.megalights.translucencyvolume.downsamplefactor=1; def 2 test
-;r.megalights.translucencyvolume.farcascadelocallightingmultiplier=2;
-;r.megalights.translucencyvolume.spatial=0; def 1 test
-;r.megalights.transmission=1; def 1
-;r.megalights.volume.minsampleweight=0.01; def 0.1 test
-;r.megalights.volume.numsamplespervoxel=2; def 2 test
-;r.megalights.volume.unified=0; def 1 test
-;r.visibility.locallightprimitiveinteraction=0; test
+r.megalights.directionallights=0; def 0 test
+r.megalights.directionallightsamplefraction=0.5; def 0.5 test
+r.megalights.downsamplemode=2; 2,1 for performance def 2 test
+r.megalights.firstperson.lightingscale=0; 0 def 1 test
+r.megalights.frontlayertranslucency.softshadows=0; def 1 test
+r.megalights.frontlayertranslucency.specularonly=1; def 0 test
+r.megalights.frontlayertranslucency.texturedrectlights=0; def 1 test
+r.megalights.hardwareraytracing.bias=1; def 1 test
+r.megalights.hardwareraytracing.endbias=30; 30 def 1 test
+r.megalights.hardwareraytracing.farfield.bias=400; 200,400 def 200 test
+r.megalights.lightattenuationfalloff=0.18; def 0.18 test
+r.megalights.lightpowerdelta.lightfunctions=0; def 0 test
+r.megalights.numsamplesperpixel=4; 2 for performance def 4 test
+r.megalights.screentraces.firstperson=1; def 1
+r.megalights.screentraces.hair=1; def 1
+r.megalights.screentraces.maxdistance=100; def 100
+r.megalights.screentraces.quality=1; def 1
+r.megalights.screentraces=1; def 1
+r.megalights.temporal.historydistancethreshold=0.02; 0.02 def 0.03 test
+r.megalights.temporal=1; def 1
+r.megalights.translucencyvolume.downsamplefactor=2; 2 for performance def 2
+r.megalights.translucencyvolume.farcascadelocallightingmultiplier=2; 2,1 def 1 test
+r.megalights.translucencyvolume.spatial=0; 0 for performance def 1 test
+r.megalights.transmission=1; def 1
+r.megalights.volume.minsampleweight=0.1; def 0.1 test
+r.megalights.volume.numsamplespervoxel=2; def 2
+r.megalights.volume.unified=1; def 1
+r.visibility.locallightprimitiveinteraction=2; def 2 test
 
 ;info switches test (add under base config)
 ;fx.niagara.collision.cpuenabled=0; def 1 test
 ;fx.niagara.qualitylevel=2; 0,1,2,3 for performance def 3
 ;fx.qualitylevelspawnratescalereferencelevel=2; def 2
 ;r.allowhdr=0; def 0
-;r.allowlandscapeshadows=1; 0 for performance
-;r.anisotropicmaterials=1; 0,1 for performance
+;r.allowlandscapeshadows=1; 0 for performance def 1
+;r.anisotropicmaterials=1; 0,1 for performance def 0
 ;r.detailmode=2; 0,1,2,3 for performance def 3
 ;r.distancefieldshadowing=1; def 1
 ;r.hairstrands.enable=1; def 1 test
@@ -271,42 +281,54 @@ r.volumetricfog.injectraytracedlights=0; def 0
 ;r.water.enableunderwaterpostprocess=1; def 1 test
 ;r.water.singlelayer.distancefieldshadow=1; def 1 test
 ;r.water.singlelayer.shaderssupportdistancefieldshadow=1; def 1 test
-;r.water.singlelayer.ssr=1; 0,1 for performance
-r.dynamicglobalilluminationmethod=1; 0,1,2 none,lumen,ssgi
+;r.water.singlelayer.ssr=1; 0,1 for performance def 1
+r.dynamicglobalilluminationmethod=1; 0,1,2 none,lumen,ssgi def 0
 r.hairstrands.skylighting=1; def 1
 r.hairstrands.usecardsinsteadofstrands=1; 1 for performance def 0 test
 r.lightfunctionquality=1; 1,2,3 for performance def 2 test
 r.lumen.reflections.samplescenecolorathit=1; 0,1,2 def 1 test
 r.lumen.reflections.screentraces=1; def 1 test
-r.lumen.translucencyreflections.frontlayer.allow=0; 0 for performance
-r.lumen.translucencyreflections.frontlayer.enable=0; 0 for performance
-r.lumen.translucencyreflections.frontlayer.enableforproject=0; 0 for performance
+r.lumen.translucencyreflections.frontlayer.allow=0; 0 for performance def 1
+r.lumen.translucencyreflections.frontlayer.enable=0; 0 for performance def 0
+r.lumen.translucencyreflections.frontlayer.enableforproject=0; 0 for performance def 0
 r.lumen.translucencyreflections.radiancecache=1; def 1
 r.lumen.translucencyvolume.enable=1; def 1
-r.reflectionmethod=1; 0,1,2 none,lumen,ssr
+r.reflectionmethod=1; 0,1,2 none,lumen,ssr def 0
 r.refractionquality=1; 0,1,2,3 for performance def 2 test
 r.scenecolorformat=3; 2,3,4 for performance def 4
 r.ssgi.enable=0; def 0
 r.ssgi.quality=0; 0,1,2,3,4 for performance def 3
 r.ssr.quality=2; 0,1,2,3,4 for performance def 3
 r.subsurfacescattering=1; 0 for performance def 1
-r.water.singlelayer.reflection=3; 0,1,2,3 def 1 test
+r.texturestreaming=1; def 1
+r.water.singlelayer.reflection=1; 0,1,2,3 def 1 test
 
 ;info test (add under base config)
 ;d3d12.adjusttexturepoolsizebasedonbudget=0; 1 is experimental def 0 test
 ;d3d12.syncwithdwm=0; def 0
 ;fx.allowgpusorting=1; def 1
-;fx.batchasyncbatchsize=32; 16,32,64 test
+;fx.batchasyncbatchsize=32; 16,32,64 def 32 test
 ;fx.niagara.forcelasttickgroup=0; def 0 test
 ;fx.niagaraallowgpuparticles=1; def 1
-;niagara.createshadersonload=1; def 0 test
+;p.animdynamics=1; def 1
+;p.animdynamicslodthreshold=-1; def -1
+;p.animdynamicsrestrictlod=-1; def -1
+;p.animdynamicswind=1; def 1
+;p.clothphysics.usetaskthread=1; def 1
+;p.clothphysics=1; def 1
+;p.ragdollphysics=1; def 1
+;p.rigidbodylodthreshold=-1; def -1
+;p.rigidbodynode=1; def 1
+;r.allowpointlightcubemapshadows=1; def 1
 ;r.aoglobaldistancefield.mipfactor=4; 8,4 for performance def 4
 ;r.aoglobaldistancefield=1; def 1
 ;r.aoglobaldistancefieldclipmapupdatesperframe=2; 1,2 def 2 test
 ;r.aomaxviewdistance=10000; 10000,20000 is 100m,200m def 20000 test
 ;r.aospecularocclusionmode=1; def 1 test
-;r.d3d11.depth24bit=0; 1 for performance test
-;r.d3d12.depth24bit=0; 1 for performance test
+;r.capsuledirectshadows=1; def 1
+;r.capsuleindirectshadows=1; def 1
+;r.d3d11.depth24bit=0; 1 for performance def 0 test
+;r.d3d12.depth24bit=0; 1 for performance def 0 test
 ;r.decal.fadedurationscale=1; def 1 test
 ;r.decal.fadescreensizemult=1; def 1
 ;r.decal.stencilsizethreshold=0.1; def 0.1
@@ -318,6 +340,8 @@ r.water.singlelayer.reflection=3; 0,1,2,3 def 1 test
 ;r.distancefields.maxpermeshresolution=128; def 256 test
 ;r.earlyzpassonlymaterialmasking=1; def 0 test
 ;r.gbufferdiffusesampleocclusion=0; def 0
+;r.gpudefrag.maxrelocations=2; 2 def 10 test
+;r.gpuscene.maxpooleduploadbuffersize=512000; 512000 def 256000 test
 ;r.gpuskin.support16bitboneindex=1; def 0 test
 ;r.heterogeneousvolumes.allowed=1; def 1
 ;r.heterogeneousvolumes.applyfoginscattering=1; def 1
@@ -325,10 +349,15 @@ r.water.singlelayer.reflection=3; 0,1,2,3 def 1 test
 ;r.heterogeneousvolumes.maxstepcount=96; 96,128,256,512,1024 def 512 test
 ;r.heterogeneousvolumes.shadows.maxsamplecount=8; 8,16 def 8 test
 ;r.heterogeneousvolumes.shadows.resolution=256; 128,256,512,1024 def 512 test
+;r.heterogeneousvolumes.shadows=0; def 0
 ;r.heterogeneousvolumes.useexistencemask=0; 0,1 def 1 test
+;r.hlod.forcedisablecastdynamicshadow=0; def 0
 ;r.landscapelodbias=0; 1 for performance def 0 test
-;r.lowresolutiontranslucency.enable=0;
 ;r.lumen.allowhwrtforallviewsifanyviewhaslumengi=1; def 1
+;r.lumen.screenprobegather.injectlightstoprobes=0; 1 is experimental def 0
+;r.lumenscene.radiosity.probeocclusion=0; def 1 test
+;r.parallelshadows=1; def 1
+;r.parallelshadowsnonwholescene=0; def 0
 ;r.postprocessing.disablematerials=0; def 0
 ;r.postprocessing.downsamplechainquality=1; 0,1 def 1 test
 ;r.postprocessing.downsamplequality=0; 0,1 def 0 test
@@ -336,32 +365,46 @@ r.water.singlelayer.reflection=3; 0,1,2,3 def 1 test
 ;r.postprocessing.quarterresolutiondownsample=0; 1,0 def 0
 ;r.postprocessingcolorformat=0; def 0
 ;r.sceneculling.explicitcellbounds=1; def 1
+;r.shadow.cachepreshadow=1; def 1
+;r.shadow.cachewholesceneshadows=1; def 1
+;r.shadow.csmcaching=1; def ? test
+;r.shadow.forcesinglesampleshadowingfromstationary=0; def 0
+;r.shadow.loddistancefactor=8; 1,4,8 def 1 test
+;r.shadow.perobject=1; def 1
+;r.shadow.preshadows=1; def 1
 ;r.shadow.virtual.onepassprojection.maxlightsperpixel=32; 4,8,16,32 def 16 test
 ;r.ssr.compute=1; def 0 test
 ;r.ssr.tiledcomposite=0; def 0
+;r.sss.subsurfacecolorastansmittanceatdistance=0.1; 0.1 def 0.15 test
+;r.staticmesh.defaultmeshpainttexturesupport=1; def 1 test
 ;r.staticmesh.minlodqualitylevel=-1; def -1 test
-;r.streaming.allowparallelrenderassetstreamingmanagerincrementalupdate=0; test
-;r.streaming.allowpartiallyresidentmipstreamout=0; test
-;r.streaming.enabletexturessamplingstreamingcache=1; test
-;r.streaming.maxtextureuvdensity=8; def 0 test
-;r.streaming.workercountforparallelrenderassetstreamingmanagerincrementalupdate=1; test
+;r.streaming.framesforfullupdate=15; 15 def 5 test
+;r.streaming.maxhiddenprimitiveviewboost=1.5; def 1.5
 ;r.supportallshaderpermutations=0; def 0
-;r.supportmateriallayers=1; 0,1 for performance
+;r.supportmateriallayers=1; 0,1 for performance def 1
 ;r.supportpointlightwholesceneshadows=1; def 1
 ;r.supportstexture2darraystreaming=1; def 1
 ;r.supportsvolumetexturestreaming=1; def 1
 ;r.useclustereddeferredshading=1; def 0 test
 ;r.volumetricrendertarget.reprojectionboxconstraint=0; def 0 test
-;r.vt.maxuploadsperframe=8; 8,12 def 8
-niagara.ribbon.gpuallocatemaxcount=1; def 1 test
+;r.vulkan.depth24bit=0; def 0
+niagara.createshadersonload=0; def 0
+niagara.ribbon.gpuallocatemaxcount=1; def 1
+niagara.ribbon.gpubufferalign=512; def 512
+p.chaos.accelerationstructurecacheoverlappingleaves=1; 0 def 1 test
 p.updaterigidbodyscaling=0; def 1 test
-r.createshadersonload=1; def 0 test
-r.eyeadaptation.cachedlightingpreexposure=0; 0,2,4 def 4 test
+r.createshadersonload=0; def 0
+r.customdepth.order=1; def 2 test
+r.customdepth=3; def 1 test
+r.eyeadaptation.blackhistogrambucketinfluence=0.01; 0.01 def 0 test
+r.eyeadaptation.cachedlightingpreexposure=4; def 4 test
+r.eyeadaptation.exponentialtransitiondistance=1.5; 10 def 1.5 test
 r.generatelandscapegidata=0; def 1 test
 r.hairstrands.composeaftertranslucency=0; def 1 test
 r.hairstrands.dofdepth=0; def 1 test
 r.hairstrands.shadow.castshadowwhennonvisible=0; def 1 test
 r.hairstrands.voxelization.virtual.jitter=2; def 1 test
+r.lowresolutiontranslucency.enable=1; def 1 test
 r.lumen.irradiancefieldgather=0; 1 is experimental def 0
 r.lumen.reflections.hairstrands.screentrace=0; def 1 test
 r.lumen.reflections.hairstrands.voxeltrace=0; def 1 test
@@ -369,30 +412,49 @@ r.lumen.restirgather=0; def 0
 r.lumen.samplefog.reflectionsonly=1; def 1
 r.lumen.samplefog.startingoffsetratio=0.3; 0.3 def 0.2 test
 r.lumen.samplefog=1; def 0 test
+r.meshstreaming=1; 1 is experimental def 0 test
 r.nanite.streaming.reservedresources=1; 1 is experimental def 0 test
+r.rectlightatlas.maxresolution=4096; 2048 to lower vram usage def 4096 test
 r.reflections.denoiser.temporalaccumulation=0; def 1 test
 r.reflections.denoiser=2; def 2
-r.shadow.virtual.clipmap.firstcoarselevel=18; 16,18 def 15 test
+r.shadow.virtual.clipmap.firstcoarselevel=18; 12,16,18 def 15 test
 r.shadow.virtual.clipmap.greedylevelselection=0; def 0 test
 r.shadow.virtual.clipmap.lastlevel=18; 16,18 def 22 test
 r.shadow.virtual.clipmap.mincameraviewportwidth=0; def 0
 r.shadow.virtual.clipmap.wpodisabledistance.invalidateonscalechange=1; def 0 test
 r.shadow.virtual.clipmap.wpodisabledistance.lodbias=-1; -3,-2,-1,2,3,4 def 3 test
+r.shadow.virtual.distantlightforcecachefootprintfraction=1; 1 for performance def 0 test
+r.shadow.virtual.markcoarsepagesdirectional=2; 0,2,1 def 1
 r.shadow.virtual.markpixelpagesmipmodelocal=0; 2,0,1 def 0 test
 r.shadow.virtual.nonnanite.includeincoarsepages=0; 0 def 1 test
-r.shadow.virtual.smrt.extrapolatemaxslopelocal=0; 0 for performance def 0.05 test
+r.shadow.virtual.pagemarkingpixelstridex=4; 6,4,2 def 2 test
+r.shadow.virtual.pagemarkingpixelstridey=4; 6,4,2 def 2 test
+r.shadow.virtual.smrt.extrapolatemaxslopelocal=0.05; def 0.05 test
+r.shadow.virtual.smrt.raylengthscaledirectional=1.5; def 1.5 test
 r.skyatmosphere.samplelightshadowmap=0; 0 for performance skyatmosphere shadowing def 1 test
 r.ssr.maxroughness=0.95; 0.6,0.7,0.8,0.95,1 def -1 test
 r.sss.burley.bilateralfilterkernelfunctiontype=0; 0,1 for performance def 1 test
 r.sss.burley.quality=0; 0,1 for performance def 1 test
+r.streaming.allowparallelrenderassetstreamingmanagerincrementalupdate=1; def 1 test
+r.streaming.allowpartiallyresidentmipstreamout=1; def 1 test
+r.streaming.enabletexturessamplingstreamingcache=1; def 1 test
+r.streaming.maxtextureuvdensity=4; 4,8 def 0 test
+r.streaming.minlevelrenderassetscreensize=100; def 100
+r.streaming.workercountforparallelrenderassetstreamingmanagerincrementalupdate=-1; default -1 test
 r.supportatmosphericfog=0; def 1 test
 r.supportlowqualitylightmaps=0; def 1 test
-r.tsr.16bitvalu.nvidia=1; def 0 test
+r.tsr.16bitvalu.nvidia=0; def 0
+r.tsr.16bitvalu=0; def 1
 r.volumetriccloud.shadow.sampleatmosphericlightshadowmap=0; 0 for performance cloud shadowing def 1 test
-r.vt.numgathertasks=6; 1,2,4,6,8,10 cpu dependent def 1 test
-r.vt.splitphysicalpoolsize=64; 64 for performance def 0 test
-r.vt.support16bitpagetable=0; def 1 test
-r.vt.transcoderetireage=120; 120,256 def 60
+r.vt.maxcontinuousupdatesperframe=1; def 1
+r.vt.maxreleasedperframe=5; def 5 test
+r.vt.maxtilesproducedperframe=30; def 30
+r.vt.maxuploadsperframe.streaming=32; def 32 test
+r.vt.maxuploadsperframe=2; def 2 test
+r.vt.numgathertasks=1; 1,2,4,6,8,10 cpu dependent def 1 test
+r.vt.pagefreethreshold=15; def 15 test
+r.vt.tilebordersize=2; 2 def 4 test
+r.vt.transcoderetireage=60; def 60
 r.water.singlelayerwater.supportcloudshadow=0; def 0 test
 ```
 
@@ -446,17 +508,17 @@ togglekeysconfirmation=1;
 filterkeysconfirmation=1;
 
 [systemsettings]
-;r.setres=3840x2160wf; w,f,wf 2560x1440,3840x2160
+;r.setres=3840x2160wf; w,f,wf 2560x1440,3840x2160 def 1280x720wf
 dp.allowscalabilitygroupstochangeatruntime=0; def 0
 
 [texturestreaming]
-poolsizevrampercentage=70; 50 to lower vram usage
+poolsizevrampercentage=70; 50 to lower vram usage def 70
 
 [consolevariables]
 ;info logging stuff
 health.loghealthsnapshot=0; def 1
-r.d3d12.gpucrashdebuggingmode=0;
-r.detectandwarnofbaddrivers=0;
+r.d3d12.gpucrashdebuggingmode=0; def 0
+r.detectandwarnofbaddrivers=0; def 1
 r.gpucrash.collectionenable=0; def 1
 r.gpucrashdebugging.aftermath=0; def 1
 r.gpucsvstatsenabled=0; def 0
@@ -469,17 +531,17 @@ r.skincache.printmemorysummary=0; def 0
 ;r.antialiasingmethod=2; 0,1,2,3,4 off,fxaa,taa,msaa,tsr def 4
 ;r.defaultfeature.antialiasing=2; 0,1,2,3 off,fxaa,taa,msaa def 2
 ;r.nis.halfprecision=-1; def -1
-;r.nis.hdrmode=-1;
+;r.nis.hdrmode=-1; def -1
 ;r.nis.sharpness=0; def 0
-;r.nis.upscaling=0;
-;r.postprocessaaquality=6; 0 off 1,2 fxaa 3,4,5,6 taa
+;r.nis.upscaling=0; def 0
+;r.postprocessaaquality=6; 0 off 1,2 fxaa 3,4,5,6 taa def 4
 ;r.screenpercentage.default=100; def 100
-;r.temporalaa.algorithm=0; 0,1 for gen4,gen5 test
+;r.temporalaa.algorithm=1; 0,1 for gen4,gen5 def 1 test
 ;r.temporalaa.upsampling=1; def 1 test
 ;r.temporalaa.upscaler=1; def 1
 r.dynamicres.operationmode=0; def 0 test
 r.fxaa.quality=0; 0,1,2,3,4,5 def 4
-r.nis.enable=0;
+r.nis.enable=0; def 0
 r.screenpercentage.maxresolution=0; def 0
 r.screenpercentage.minresolution=0; def 0
 r.secondaryscreenpercentage.gameviewport=0; 83.33,86.66 def 0 test
@@ -519,51 +581,51 @@ r.volumetricfog.temporalreprojection=1; def 1
 r.water.singlelayer.ssrtaa=1; def 1
 
 ;info plugins nvidia ect test
-;r.amd.antilag2=0;
-;r.fidelityfx.fi.enabled=0;
-;r.fidelityfx.fi.overrideswapchaindx12=1;
-;r.fidelityfx.fsr.enabled=0;
-;r.fidelityfx.fsr2.enabled=0;
-;r.fidelityfx.fsr3.enabled=0;
+;r.amd.antilag2=0; def 1
+;r.fidelityfx.fi.enabled=0; def 0
+;r.fidelityfx.fi.overrideswapchaindx12=1; def 1
+;r.fidelityfx.fsr.enabled=0; def 0
+;r.fidelityfx.fsr2.enabled=0; def 0
+;r.fidelityfx.fsr3.enabled=0; def 0
 ;r.ngx.dlss.autoexposure=1; def 1 test
 ;r.ngx.dlss.dilatemotionvectors=1; def 1
-;r.ngx.dlss.preset=7; 7,8,9 k,l,m
+;r.ngx.dlss.preset=7; 7,8,9 k,l,m def 0
 ;r.streamline.dilatemotionvectors=0; def 0
-;r.streamline.dlssg.dynamicresolutionmode=0;
-;r.streamline.dlssg.enable=1;
-;r.streamline.dlssg.framestogenerate=1;
-;r.streamline.dlssg.fullscreenmenudetection=0;
-;r.streamline.dlssg.retainresourceswhenoff=0;
-;r.streamline.taguicoloralpha=0;
-;r.streamline.unregisterreflexplugin=1;
-;r.xefg.active=0;
-;r.xefg.enabled=0;
-;r.xefg.overrideswapchain=1;
-;r.xell.enabled=0;
-;r.xess.enabled=0;
-r.ngx.dlaa.enable=0;
+;r.streamline.dlssg.dynamicresolutionmode=0; def 0
+;r.streamline.dlssg.enable=1; def 0 test
+;r.streamline.dlssg.framestogenerate=1; def 1
+;r.streamline.dlssg.fullscreenmenudetection=0; def 0
+;r.streamline.dlssg.retainresourceswhenoff=0; def 0
+;r.streamline.taguicoloralpha=0; def 0
+;r.streamline.unregisterreflexplugin=1; def 1
+;r.xefg.active=0; def 0
+;r.xefg.enabled=0; def 0
+;r.xefg.overrideswapchain=1; def 1
+;r.xell.enabled=0; def 0
+;r.xess.enabled=0; def 0
+r.ngx.dlaa.enable=0; def 0
 r.ngx.dlss.builtindenoiseroverride=-1; def -1
-r.ngx.dlss.enable=1;
+r.ngx.dlss.enable=1; def 1
 r.ngx.dlss.prefernissharpen=0; 0,1,2 def 1
-r.ngx.dlss.quality.auto=0;
+r.ngx.dlss.quality.auto=0; def 1
 r.ngx.dlss.reflections.temporalaa=0; def 1 test
 r.ngx.dlss.waterreflections.temporalaa=0; def 0 test
-r.ngx.enable=1;
+r.ngx.enable=1; def 1
 r.ngx.enableotherloggingsinks=0; def 0
 r.ngx.loglevel=0; def 1 test
 r.ngx.renamengxlogseverities=1; def 1
-r.streamline.deepdvc.enable=0;
+r.streamline.deepdvc.enable=0; def 0
 r.streamline.dlssg.checkstatusperframe=1; def 1 test
-r.streamline.initializeplugin=1;
+r.streamline.initializeplugin=1; def 1
 r.streamline.load.deepdvc=0; def 1 test
-r.streamline.load.dlssg=1;
-r.streamline.load.reflex=1;
-r.streamline.logfunctions.loglevel=0;
-r.streamline.logfunctions=0;
+r.streamline.load.dlssg=1; def 1
+r.streamline.load.reflex=1; def 1
+r.streamline.logfunctions.loglevel=0; def 0
+r.streamline.logfunctions=0; def 0
 t.streamline.reflex.auto=0; def 1 test
 t.streamline.reflex.enable=1; def 0
 t.streamline.reflex.handlemaxtickrate=0; def 1 test
-t.streamline.reflex.mode=2; 0,1,2
+t.streamline.reflex.mode=2; 0,1,2 def 1
 
 ;info variable rate shading test
 ;r.vrs.contrastadaptiveshading.conservativeedgethreshold=0.1; def 0.1
@@ -573,7 +635,7 @@ r.nanite.softwarevrs=1; def 1
 r.vrs.basepass=2; def 2
 r.vrs.contrastadaptiveshading=1; def 0 test
 r.vrs.decals=2; def 2
-r.vrs.diffuseindirectandao=0;
+r.vrs.diffuseindirectandao=0; def 0
 r.vrs.enable=0; def 0 test
 r.vrs.enableimage=0; def 0 test
 r.vrs.lightfunctions=1; def 1
@@ -584,16 +646,16 @@ r.vrs.ssr=2; def 2
 r.vrs.translucency=1; def 1
 
 ;info latency ect test
-;r.fullscreenmode=0; 0,1 fullscreen,windowed
+;r.fullscreenmode=0; 0,1 fullscreen,windowed def 1
 ;t.maxfps=0; def 0
 d3d12.maximumframelatency=1; def 3 test
-r.d3d.forcedxc=0; multigpu def 0
+r.d3d.forcedxc=0; def 0
 r.d3d11.useallowtearing=1; def 0
 r.d3d12.useallowtearing=1; def 1
-r.finishcurrentframe=0; 1 for latency cost too much
+r.finishcurrentframe=0; 1 for latency cost too much def 0
 r.gtsynctype=0; 2,1,0 def 0 test
 r.numbufferedocclusionqueries=1; def 1 test
-r.oneframethreadlag=1; 0 for latency cost too much
+r.oneframethreadlag=1; 0 for latency cost too much def 1
 r.vsync=0; def 0
 rhi.maximumframelatency=1; def 3 test
 rhi.syncinterval=0; 1,0 def 1 test
@@ -603,8 +665,7 @@ t.unsteadyfps=0; def 0
 
 ;info virtual texture test
 r.vt.anisotropicfiltering=1; def 0
-r.vt.maxanisotropy=4; 2,4,8 for performance def 8
-r.vt.poolautogrow=0; def 0 test
+r.vt.maxanisotropy=8; 2,4,8 for performance def 8
 
 ;info grass and foliage test
 ;foliage.minimumscreensize=0.000005; 0.000015,0.000005 for performance def 0.000005 test
@@ -627,7 +688,7 @@ r.grass.densityqualitylevel=-1; def -1 test
 ;r.disabledistortion=0; def 0
 ;r.emitter.fastpoolenable=1; def 0 test
 ;r.emitter.fastpoolmaxfreesize=2097152; 2097152,4194304 def 2097152 test
-;r.emitterspawnratescale=0.5; 0.125,0.25,0.5,1 for performance
+;r.emitterspawnratescale=0.5; 0.125,0.25,0.5,1 for performance def 1
 ;r.filter.loopmode=0; def 0
 ;r.lightshaftdownsamplefactor=2; def 2
 ;r.lightshaftquality=1; 0,1 def 1
@@ -650,6 +711,7 @@ r.scenecolorfringequality=0; 0,1 def 1
 r.ssr.halfresscenecolor=1; 1 for performance def 0 test
 r.translucencylightingvolume.blur=1; def 1 test
 r.translucencylightingvolume.dim=48; 24,32,48,64 def 64 test
+r.translucencylightingvolume.outerdistance=5000; def 5000 test
 r.translucencylightingvolumedim=48; 32,48,64 for performance def 64
 r.translucencyvolumeblur=1; def 1
 r.upscale.quality=3; 0,1,2,3,4 def 3
@@ -659,29 +721,29 @@ r.water.singlelayer.tiledcomposite=1; def 1
 
 ;info dof test
 r.depthoffieldquality=0; 0,1,2,3,4 for performance def 2 test
-;info dof test
+;
 r.depthoffield.depthblur.amount=1; def 1
 r.depthoffield.depthblur.resolutionscale=1; def 1
 r.depthoffield.depthblur.scale=1; def 1
 r.depthoffield.maxsize=100; def 100
 r.depthoffield.nearblursizethreshold=0.01; def 0.01
-;info dof test
+;
 r.dof.kernel.maxbackgroundradius=0.0006; 0.012,0.025 def 0.025 test
 r.dof.kernel.maxforegroundradius=0; 0.012,0.025 def 0.025 test
-;info dof test
+;
 r.dof.taa.cocbilateralfilterstrength=0; def 0 test
 r.dof.temporalaaquality=1; def 1 test
-;info dof test
+;
 r.dof.gather.accumulatorquality=1; 0,1 def 1
 r.dof.gather.enablebokehsettings=0; 0,1 def 1 test
 r.dof.gather.postfiltermethod=0; 0,1,2 def 1
 r.dof.gather.resolutiondivisor=2; 2,1 def 2
 r.dof.gather.ringcount=4; 3,4,5 def 4
-;info dof test
+;
 r.dof.recombine.enablebokehsettings=0; 0,1 def 1 test
 r.dof.recombine.minfullresblurradius=0.1; def 0.1
 r.dof.recombine.quality=0; 0,1,2 def 2 test
-;info dof test
+;
 r.dof.scatter.backgroundcompositing=0; 0,1,2 def 2
 r.dof.scatter.enablebokehsettings=0; 0,1 def 1 test
 r.dof.scatter.foregroundcompositing=0; 0,1 def 1
@@ -693,13 +755,10 @@ r.dof.scatter.neighborcomparemaxcolor=10; def 10
 ;r.shadow.virtual.cache.forceinvalidatedirectional=0; 1,0 def 0
 ;r.shadow.virtual.cache.maxmaterialpositioninvalidationrange=2500; 2500 def -1 test
 ;r.shadow.virtual.cache=1; def 1
-;r.shadow.virtual.distantlightforcecachefootprintfraction=0; 1,0.5,0 def 0 test
+;r.shadow.virtual.distantlightmode=1; def 1
 ;r.shadow.virtual.nonnanite.usehzb=2; def 2 test
-;r.shadow.virtual.pagemarkingpixelstridex=2; 6,4,2 def 2 test
-;r.shadow.virtual.pagemarkingpixelstridey=2; 6,4,2 def 2 test
 ;r.shadow.virtual.usefarshadowculling=1; def 1 test
 ;r.shadow.virtual.usehzb=2; def 2 test
-r.shadow.nanitelodbias=0; 2,1,0 for performance def 1 test
 r.shadow.virtual.cache.staticseparate=1; def 1
 r.shadow.virtual.maxphysicalpages=2048; 512,1024,2048,4096,8192 def 4096
 r.shadow.virtual.onepassprojection=1; 1 for performance def 1
@@ -711,7 +770,6 @@ r.shadow.virtual.screenraylength=0.015; 0.0075 def 0.015 test
 r.shadow.virtual.smrt.adaptiveraycount=1; def 1 test
 r.shadow.virtual.smrt.raycountdirectional=8; 0,4,8,16 def 8 test
 r.shadow.virtual.smrt.raycountlocal=4; 0,4,8,16 def 8 test
-r.shadow.virtual.smrt.raylengthscaledirectional=0.4; 0.4 def 1.5 test
 r.shadow.virtual.smrt.samplesperraydirectional=4; 1,2,4,8 def 4 test
 r.shadow.virtual.smrt.samplesperrayhair=1; def 1
 r.shadow.virtual.smrt.samplesperraylocal=4; 1,2,4,8 def 4 test
@@ -724,9 +782,7 @@ r.shadow.virtual.translucentquality=0; 0 for performance def 0 test
 ;r.capsuleshadowsfullresolution=0; def 0
 ;r.contactshadows.standalone.method=0; def 0
 ;r.contactshadows=1; def 1
-;r.d3d12.shadowdepth32bit=0; 0 for performance
-;r.shadow.forcesinglesampleshadowingfromstationary=0; def 0
-;r.shadow.loddistancefactor=8; 1,4,8 def 1 test
+;r.d3d12.shadowdepth32bit=0; 0 for performance def 0
 r.dffullresolution=0; 0,1 def 0
 r.heightfieldshadowing=0; def 0 test
 r.hfshadowquality=2; 0,1,2,3 def 2 test
@@ -766,7 +822,7 @@ r.motionblurseparable=1; 0,1 def 0 test
 ;r.supportcloudshadowonforwardlittranslucent=0; def 0
 ;r.volumetriccloud.disablecompute=0; def 0 test
 ;r.volumetriccloud.shadowmap.lightdistanceoverride=0; def 0
-;r.volumetriccloud=1; 0,1 for performance
+;r.volumetriccloud=1; 0,1 for performance def 1
 r.volumetriccloud.distancetosamplemaxcount=23; 30,25,23,20 def 15 test
 r.volumetriccloud.enableatmosphericlightssampling=1; def 1
 r.volumetriccloud.enabledistantskylightsampling=1; def 1
@@ -795,7 +851,7 @@ r.volumetriccloud.viewraysamplemaxcount=256; 128,256,768 def 768 test
 ;r.volumetricfog.gridsizez=96; 64,96,128 for performance def 128
 ;r.volumetricfog.injectshadowedlightsseparately=1; def 1 test
 ;r.volumetricfog.lightsoftfading=0; def 1 test
-;r.volumetricfog=1; 0,1 for performance
+;r.volumetricfog=1; 0,1 for performance def 1
 r.volumetricfog.conservativedepth=1; 1 is experimental def 0 test
 r.volumetricfog.depthdistributionscale=32; 16,32 def 32 test
 r.volumetricfog.emissive=1; 0 for performance def 1 test
@@ -843,11 +899,11 @@ r.streaming.poolsizeformeshes=-1; def -1
 r.streaming.useallmips=0; def 0
 r.streaming.usefixedpoolsize=0; def 0
 r.streaming.usepertexturebias=1; def 1 test
-r.texturestreaming=1; def 1
 
 ;info nanite main test
-;r.nanite.allowtessellation=0; def 0 test
-;r.nanite.tessellation=0; def 0 test
+;r.nanite=1; def 1 test
+r.nanite.allowtessellation=0; def 0 test
+r.nanite.tessellation=0; def 0 test
 
 ;info nanite test
 ;r.nanite.allowmaskedmaterials=1; def 1 test
@@ -855,27 +911,27 @@ r.texturestreaming=1; def 1
 ;r.nanite.allowskinnedmeshes=1; def 1 test
 ;r.nanite.allowsplinemeshes=1; def 1 test
 ;r.nanite.allowworkgraphmaterials=0; def 0
-;r.nanite.computerasterization=1; 1 for performance def 1 test
-;r.nanite.decompressdepth=0; 1 for performance def 0 test
-;r.nanite.maxcandidateclusters=4000000; 3145728,4000000 def 16777216 test
-;r.nanite.maxcandidatepatches=262144; 262144,2097152 def 2097152 test
-;r.nanite.maxnodes=4000000; 524288,4000000 def 2097152 test
-;r.nanite.maxpixelsperedge=2; 3,2,1 def 1 test
-;r.nanite.maxvisibleclusters=4194304; 1572864 def 4194304 test
-;r.nanite.maxvisiblepatches=65536; 65536,655360,2097152 def 2097152 test
-;r.nanite.meshshaderrasterization=1; gpu dependent def 1 test
-;r.nanite.projectenabled=1; def 1
-;r.nanite.proxyrendermode=2; def 0 test
-;r.nanite.showunsupportederror=1; 0,1 def 1 test
-;r.nanite.streaming.dynamicallygrowallocations=1; def 1 test
-;r.nanite.streaming.imposters=0; def 1 test
-;r.nanite.streaming.maxpageinstallsperframe=128; 256,500 def 128 test
-;r.nanite.streaming.maxpendingpages=128; 256,500 def 128 test
-;r.nanite.streaming.numinitialimposters=2048; def 2048
-;r.nanite.streaming.numinitialrootpages=4096; def 2048 test
-;r.nanite.streaming.streamingpoolsize=768; 512,768,1024 def 512 test
-;r.nanite=1; def 1 test
+;r.nanite.coarsemeshstreaming=1; def 0 test
+;r.nanite.coarsestreamingmeshmemorypoolsizeinmb=200; def 200
+r.nanite.computerasterization=1; 1 for performance def 1 test
+r.nanite.decompressdepth=0; 1 for performance def 0 test
 r.nanite.dicingrate=5; 5,4,2 for performance def 2 test
+r.nanite.maxcandidateclusters=8388608; 2097152,4194304,8388608 def 16777216 test
+r.nanite.maxcandidatepatches=1048576; 1048576 def 2097152 test
+r.nanite.maxnodes=1048576; 524288,1048576 def 2097152 test
+r.nanite.maxpixelsperedge=2; 3,2,1 def 1 test
+r.nanite.maxvisibleclusters=2097152; 1048576,2097152 def 4194304 test
+r.nanite.maxvisiblepatches=1048576; 524288,1048576 def 2097152 test
+r.nanite.meshshaderrasterization=1; gpu dependent def 1 test
+r.nanite.proxyrendermode=0; def 0
+r.nanite.showunsupportederror=0; def 1 test
+r.nanite.streaming.dynamicallygrowallocations=1; def 1 test
+r.nanite.streaming.imposters=0; def 1 test
+r.nanite.streaming.maxpageinstallsperframe=128; 256,512 def 128 test
+r.nanite.streaming.maxpendingpages=128; 256,512 def 128 test
+r.nanite.streaming.numinitialimposters=2048; def 2048
+r.nanite.streaming.numinitialrootpages=2048; def 2048
+r.nanite.streaming.streamingpoolsize=768; 512,768,1024 def 512 test
 r.nanite.viewmeshlodbias.min=-2; def -2
 r.nanite.viewmeshlodbias.offset=0; def 0
 
@@ -897,8 +953,6 @@ r.hairstrands.voxelization.virtual.voxelworldsize=0.3; def 0.3
 
 ;info tracemeshsdfs and lumenscene
 ;r.lumen.tracemeshsdfs.tracedistance=180; def 180 test
-;r.lumenscene.globalsdf.mixedvegetationcoveragethreshold=0.15; test
-;r.lumenscene.globalsdf.twosideddistancebias=-4; test
 r.aoglobaldistancefield.fastcameramode=0; def 0
 r.aoglobaldistancefield.minmeshsdfradius=20; 30,20 def 20 test
 r.aoglobaldistancefield.recacheclipmapswithpendingstreaming=1; def 1
@@ -906,11 +960,13 @@ r.lumen.reflections.tracemeshsdfs=1; 0 for performance def 1 test
 r.lumen.screenprobegather.tracemeshsdfs=1; 0 for performance def 1 test
 r.lumen.tracemeshsdfs=0; 0 for performance def 0 test
 r.lumenscene.directlighting.maxlightspertile=8; 2,4,8 def 8 test
-r.lumenscene.directlighting.offscreenshadowing.tracemeshsdfs=1; 0 for performance def 1 test
+r.lumenscene.directlighting.offscreenshadowing.tracemeshsdfs=0; 0 for performance def 1 test
 r.lumenscene.directlighting.updatefactor=32; 128,64,32 def 32 test
 r.lumenscene.globalsdf.clipmapextent=2500; 1000,1750 def 2500 test
 r.lumenscene.globalsdf.coveredexpandsurfacescale=1; def 1
+r.lumenscene.globalsdf.mixedvegetationcoveragethreshold=0.25; 0.15,0.25,0.35 def 0.25 test
 r.lumenscene.globalsdf.notcoveredexpandsurfacescale=0.6; 0.6,0.7 def 0.6 test
+r.lumenscene.globalsdf.twosideddistancebias=-2; -4,-3 def -2 test
 r.lumenscene.radiosity.hemisphereproberesolution=4; 3,4 def 4
 r.lumenscene.radiosity.probespacing=4; 16,8,4 for performance def 4 test
 r.lumenscene.radiosity.temporal.maxframesaccumulated=4; def 4 test
@@ -933,7 +989,7 @@ r.lumen.screenprobegather.extraambientocclusion=0; def 0 test
 r.lumen.screenprobegather.fullresolutionjitterwidth=1; def 1
 r.lumen.screenprobegather.hairstrands.screentrace=0; def 0
 r.lumen.screenprobegather.hairstrands.voxeltrace=1; def 1 test
-r.lumen.screenprobegather.importancesample=1; 0 for performance def 1 test
+r.lumen.screenprobegather.importancesample=1; def 1
 r.lumen.screenprobegather.integratedownsamplefactor=1; 2,1 for performance def 1 test
 r.lumen.screenprobegather.irradianceformat=0; 1,0 def 0 test
 r.lumen.screenprobegather.materialao=1; def 1 test
@@ -982,10 +1038,10 @@ r.lumen.reflections.hierarchicalscreentraces.relativedepththickness=0.005; 0.002
 r.lumen.reflections.hiressurface=1; 0 for performance def 1
 r.lumen.reflections.maxbounces=0; 0,1,2 to 8 to 64 for performance def 0 test
 r.lumen.reflections.maxrayintensity=3; 3,10,40 def 100 test
-r.lumen.reflections.maxroughnesstotrace=0.4; 0.1,0.3 for performance def -1 test
-r.lumen.reflections.maxroughnesstotraceclamp=0.4; 0.1,0.3 for performance def 1 test
+r.lumen.reflections.maxroughnesstotrace=0.3; 0.1,0.3,0.4 for performance def -1 test
+r.lumen.reflections.maxroughnesstotraceclamp=0.3; 0.1,0.3,0.4 for performance def 1 test
 r.lumen.reflections.maxroughnesstotraceforfoliage=0; 0,0.1,0.3 for performance def 0.4 test
-r.lumen.reflections.radiancecache=0; def 0 test
+r.lumen.reflections.radiancecache=1; def 0 test
 r.lumen.reflections.roughnessfadelength=0.1; def 0.1
 r.lumen.reflections.samplescenecolornormaltreshold=85; 0,180 def 85 test
 r.lumen.reflections.samplescenecolorrelativedepththickness=0.05; def 0.05
@@ -1014,19 +1070,25 @@ r.lumen.translucencyvolume.spatialfilter=1; 0,1,2 def 1 test
 r.lumen.translucencyvolume.tracefromvolume=0; def 1 test
 r.lumen.translucencyvolume.tracingoctahedronresolution=2; 1,2,3 def 3
 
+;info async chaos physics, body initialization test
+p.chaos.asyncphysicsstatetask.timebudgetms=5; def 0 test
+p.chaos.enableasyncinitbody=1; 1 is experimental def 0 test
+p.skeletalmeshcomponent.enableasyncinitbody=1; def 0 test
+
 ;info async raytracing test
 ;r.raytracing.asyncbuild=1; def 0 test
+r.raytracing.nonblockingpipelinecreation=1; def 1
 
 ;info async lumen test
-r.lumen.asynccompute=1; def 1 test
+r.lumen.asynccompute=1; def 1
 r.lumen.diffuseindirect.asynccompute=1; def 1 test
-r.lumen.reflections.asynccompute=1; def 0 test
+r.lumen.reflections.asynccompute=0; def 0 test
 r.lumenscene.lighting.asynccompute=1; def 1 test
 
-;info async non default megalights test
-;r.megalights.asynccompute.generatesamples=1; def 0 test
-;r.megalights.asynccompute.volume=1; def 0 test
-;r.stochasticlighting.asynccompute=1; 0,1,2 def 1 test
+;info async megalights test
+r.megalights.asynccompute.generatesamples=0; def 0
+r.megalights.asynccompute.volume=0; def 0
+r.stochasticlighting.asynccompute=1; 0,1,2 def 1
 
 ;info async default test
 ;allowasyncrenderthreadupdates=1; def 1 test
