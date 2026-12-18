@@ -1,4 +1,4 @@
-## updated 12/6/2026 ✂ 📋 🌀 :ramen: v1.8.7
+## updated 12/17/2026 ✂ 📋 🌀 :ramen: v1.8.8
 
 #### quality ue4/5 config and for reference/customization/optimization/learning
 
@@ -10,7 +10,7 @@
 
 #### recommended* to delete %localappdata%\nvidia\dxcache and %localappdata%\d3dscache
 
-#### you may need/want to uncomment ray tracing main/test 1 for various reasons
+#### you may need/want to uncomment ray tracing main/test 1 for various reasons*
 
 ---
 
@@ -18,6 +18,7 @@
 ;info vram and ram customize (add under base config)
 ;r.streaming.dropmips=0; 1 to lower vram usage def 0 test
 ;r.virtualtexturereducedmemory=1; 1 to lower vram usage def 0 test
+r.lumenscene.surfacecache.atlassize=4096; 2048 to lower vram usage def 4096 test
 r.rendertargetpoolmin=400; 200,300,350,400,1000 to lower vram usage def 200
 r.streaming.maxtempmemoryallowed=50; 50,75,100 to lower ram usage def 50
 r.streaming.poolsize=2000; 400,600,800,1000,2000,3000 to lower vram usage def 1000
@@ -38,8 +39,9 @@ sg.resolutionquality=50; 33,50,59,67,77,100 def 100
 ;r.supportreversedindexbuffers=0; def 1 test
 r.allowstaticlighting=0; def 1
 r.hzbocclusion=0; def 0
+r.lumen.samplefog=0; def 0 test
 r.ngx.dlss.denoisermode=0; ray reconstruction def 0 test
-r.vrs.enablesoftware=1; def 0 test
+r.scenecolorformat=3; 2,3,4 for performance def 4
 
 ;info sharpness test (add under base config)
 r.ngx.dlss.sharpness=0.5; def 0 test
@@ -107,17 +109,17 @@ r.shadowquality=5; 3,4,5 for performance def 5 test
 ;info ray tracing lumen nanite HWRT SWRT test (add under base config)
 r.lumen.diffuseindirect.allow=1; def 1
 r.lumen.reflections.allow=1; def 1 test
-r.lumen.tracemeshsdfs.allow=1; 0 for performance def 1 test
+r.lumen.tracemeshsdfs.allow=0; 0 for performance def 1 test
 r.nanite.raytracing=0; def 1 test
 ;
 r.lumen.hardwareraytracing=1; 1 for performance def 0
 ;
 r.lumen.radiancecache.hardwareraytracing=1; def 1
-r.lumen.reflections.hardwareraytracing=1; def 1
+r.lumen.reflections.hardwareraytracing=0; 0 for performance def 1 test
 r.lumen.screenprobegather.hardwareraytracing=1; def 1
-r.lumen.translucencyvolume.hardwareraytracing=0; def 1
-r.lumenscene.directlighting.hardwareraytracing=1; def 1
-r.lumenscene.radiosity.hardwareraytracing=1; def 1
+r.lumen.translucencyvolume.hardwareraytracing=0; 0 for performance def 1 test
+r.lumenscene.directlighting.hardwareraytracing=1; def 1 test
+r.lumenscene.radiosity.hardwareraytracing=1; def 1 test
 ;
 r.lumen.screenprobegather=1; def 1 test
 r.lumenscene.directlighting=1; def 1 test
@@ -142,10 +144,10 @@ r.raytracing.scene.buildmode=1; def 1
 ;r.raytracing.forceallraytracingeffects=0; def -1
 
 ;info ray tracing test 2 (add under base config)
-r.raytracing.geometry.landscape=1; def 1 test
-r.raytracing.geometry.skeletalmeshes.lodbias=2; def 0 test
-r.raytracing.geometry.skeletalmeshes=1; def 1 test
-r.raytracing.geometry.staticmeshes=1; def 1 test
+r.raytracing.geometry.landscape=0; 1 for RT games usually def 1 test
+r.raytracing.geometry.skeletalmeshes.lodbias=2; 2 for performance def 0 test
+r.raytracing.geometry.skeletalmeshes=0; 1 for RT games usually def 1 test
+r.raytracing.geometry.staticmeshes=0; 1 for RT games usually def 1 test
 r.meshcardrepresentation.skeletalmesh=0; def 1 test
 
 ;info ray tracing test 3 (add under base config)
@@ -192,11 +194,11 @@ r.raytracing.geometry.staticmeshes.wpo=0; def 1
 r.raytracing.geometry.text=0; def 1 test
 r.raytracing.instancedstaticmeshes=1; def 1
 r.raytracing.lightfunction=1; def 1
-r.raytracing.nanite.mode=0; 0,1 def 0 test
+r.raytracing.nanite.mode=0; 0,1 for performance def 0 test
 r.raytracing.normalbias=0.1; def 0.1
 r.raytracing.shadows.acceptfirsthit=1; def 0 test
 r.raytracing.shadows.enablematerials=0; def 1 test
-r.raytracing.shadows.enabletwosidedgeometry=0; def 1 test
+r.raytracing.shadows.enabletwosidedgeometry=0; 0 for performance def 1 test
 r.raytracing.shadows.lights.directional=0; def 1 test
 r.raytracing.shadows.lights.point=0; def 1 test
 r.raytracing.shadows.lights.rect=0; def 1 test
@@ -231,7 +233,7 @@ r.megalights.softwareraytracing.allow=0; def 0 test
 r.megalights.softwareraytracing=0; def 0 test
 
 ;info mega lights test (add under base config)
-r.megalights.directionallights=0; def 0 test
+;r.megalights.directionallights=0; def 0 test
 r.megalights.directionallightsamplefraction=0.5; def 0.5 test
 r.megalights.downsamplemode=2; 2,1 for performance def 2 test
 r.megalights.firstperson.lightingscale=0; 0 def 1 test
@@ -239,7 +241,7 @@ r.megalights.frontlayertranslucency.softshadows=0; def 1 test
 r.megalights.frontlayertranslucency.specularonly=1; def 0 test
 r.megalights.frontlayertranslucency.texturedrectlights=0; def 1 test
 r.megalights.hardwareraytracing.bias=1; def 1 test
-r.megalights.hardwareraytracing.endbias=30; 30 def 1 test
+r.megalights.hardwareraytracing.endbias=1; def 1 test
 r.megalights.hardwareraytracing.farfield.bias=400; 200,400 def 200 test
 r.megalights.lightattenuationfalloff=0.18; def 0.18 test
 r.megalights.lightpowerdelta.lightfunctions=0; def 0 test
@@ -248,7 +250,7 @@ r.megalights.screentraces.firstperson=1; def 1
 r.megalights.screentraces.hair=1; def 1
 r.megalights.screentraces.maxdistance=100; def 100
 r.megalights.screentraces.quality=1; def 1
-r.megalights.screentraces=1; def 1
+r.megalights.screentraces=0; def 1
 r.megalights.temporal.historydistancethreshold=0.02; 0.02 def 0.03 test
 r.megalights.temporal=1; def 1
 r.megalights.translucencyvolume.downsamplefactor=2; 2 for performance def 2
@@ -295,7 +297,6 @@ r.lumen.translucencyreflections.radiancecache=1; def 1
 r.lumen.translucencyvolume.enable=1; def 1
 r.reflectionmethod=1; 0,1,2 none,lumen,ssr def 0
 r.refractionquality=1; 0,1,2,3 for performance def 2 test
-r.scenecolorformat=3; 2,3,4 for performance def 4
 r.ssgi.enable=0; def 0
 r.ssgi.quality=0; 0,1,2,3,4 for performance def 3
 r.ssr.quality=2; 0,1,2,3,4 for performance def 3
@@ -339,6 +340,9 @@ r.water.singlelayer.reflection=1; 0,1,2,3 def 1 test
 ;r.distancefields.brickatlasmaxsizez=16; def 32 test
 ;r.distancefields.maxpermeshresolution=128; def 256 test
 ;r.earlyzpassonlymaterialmasking=1; def 0 test
+;r.eyeadaptation.blackhistogrambucketinfluence=0.01; 0.01 def 0 test
+;r.eyeadaptation.cachedlightingpreexposure=4; def 4 test
+;r.eyeadaptation.exponentialtransitiondistance=1.5; 10 def 1.5 test
 ;r.gbufferdiffusesampleocclusion=0; def 0
 ;r.gpudefrag.maxrelocations=2; 2 def 10 test
 ;r.gpuscene.maxpooleduploadbuffersize=512000; 512000 def 256000 test
@@ -391,14 +395,12 @@ r.water.singlelayer.reflection=1; 0,1,2,3 def 1 test
 niagara.createshadersonload=0; def 0
 niagara.ribbon.gpuallocatemaxcount=1; def 1
 niagara.ribbon.gpubufferalign=512; def 512
-p.chaos.accelerationstructurecacheoverlappingleaves=1; 0 def 1 test
+p.chaos.accelerationstructurecacheoverlappingleaves=0; 0 def 1 test
 p.updaterigidbodyscaling=0; def 1 test
 r.createshadersonload=0; def 0
 r.customdepth.order=1; def 2 test
 r.customdepth=3; def 1 test
-r.eyeadaptation.blackhistogrambucketinfluence=0.01; 0.01 def 0 test
-r.eyeadaptation.cachedlightingpreexposure=4; def 4 test
-r.eyeadaptation.exponentialtransitiondistance=1.5; 10 def 1.5 test
+r.customdepthtemporalaajitter=1; def 1
 r.generatelandscapegidata=0; def 1 test
 r.hairstrands.composeaftertranslucency=0; def 1 test
 r.hairstrands.dofdepth=0; def 1 test
@@ -411,9 +413,9 @@ r.lumen.reflections.hairstrands.voxeltrace=0; def 1 test
 r.lumen.restirgather=0; def 0
 r.lumen.samplefog.reflectionsonly=1; def 1
 r.lumen.samplefog.startingoffsetratio=0.3; 0.3 def 0.2 test
-r.lumen.samplefog=1; def 0 test
 r.meshstreaming=1; 1 is experimental def 0 test
 r.nanite.streaming.reservedresources=1; 1 is experimental def 0 test
+r.nanite.vsminvalidateonloddelta=0; 1 is experimental def 0
 r.rectlightatlas.maxresolution=4096; 2048 to lower vram usage def 4096 test
 r.reflections.denoiser.temporalaccumulation=0; def 1 test
 r.reflections.denoiser=2; def 2
@@ -432,6 +434,7 @@ r.shadow.virtual.pagemarkingpixelstridey=4; 6,4,2 def 2 test
 r.shadow.virtual.smrt.extrapolatemaxslopelocal=0.05; def 0.05 test
 r.shadow.virtual.smrt.raylengthscaledirectional=1.5; def 1.5 test
 r.skyatmosphere.samplelightshadowmap=0; 0 for performance skyatmosphere shadowing def 1 test
+r.ssr.experimentaldenoiser=0; def 0
 r.ssr.maxroughness=0.95; 0.6,0.7,0.8,0.95,1 def -1 test
 r.sss.burley.bilateralfilterkernelfunctiontype=0; 0,1 for performance def 1 test
 r.sss.burley.quality=0; 0,1 for performance def 1 test
@@ -544,7 +547,7 @@ r.fxaa.quality=0; 0,1,2,3,4,5 def 4
 r.nis.enable=0; def 0
 r.screenpercentage.maxresolution=0; def 0
 r.screenpercentage.minresolution=0; def 0
-r.secondaryscreenpercentage.gameviewport=0; 83.33,86.66 def 0 test
+r.secondaryscreenpercentage.gameviewport=0; 83.33,86.66 console scaling def 0 test
 r.temporalaa.quality=1; 1,2,3 def 2 test
 
 ;info scaling test
@@ -627,17 +630,17 @@ t.streamline.reflex.enable=1; def 0
 t.streamline.reflex.handlemaxtickrate=0; def 1 test
 t.streamline.reflex.mode=2; 0,1,2 def 1
 
-;info variable rate shading test
-;r.vrs.contrastadaptiveshading.conservativeedgethreshold=0.1; def 0.1
-;r.vrs.contrastadaptiveshading.edgethreshold=0.2; def 0.2 test
-;r.vrs.contrastadaptiveshading.hdr10correctionmultiplier=0.55; def 0.55
-r.nanite.softwarevrs=1; def 1
-r.vrs.basepass=2; def 2
-r.vrs.contrastadaptiveshading=1; def 0 test
-r.vrs.decals=2; def 2
-r.vrs.diffuseindirectandao=0; def 0
+;info variable rate shading main test
+r.vrs.contrastadaptiveshading=0; def 0 test
 r.vrs.enable=0; def 0 test
 r.vrs.enableimage=0; def 0 test
+r.vrs.enablesoftware=0; def 0 test
+
+;info variable rate shading test
+r.nanite.softwarevrs=1; def 1
+r.vrs.basepass=2; def 2
+r.vrs.decals=2; def 2
+r.vrs.diffuseindirectandao=0; def 0
 r.vrs.lightfunctions=1; def 1
 r.vrs.naniteemitgbuffer=2; def 2
 r.vrs.reflectionenvironmentsky=2; def 2
@@ -711,7 +714,6 @@ r.scenecolorfringequality=0; 0,1 def 1
 r.ssr.halfresscenecolor=1; 1 for performance def 0 test
 r.translucencylightingvolume.blur=1; def 1 test
 r.translucencylightingvolume.dim=48; 24,32,48,64 def 64 test
-r.translucencylightingvolume.outerdistance=5000; def 5000 test
 r.translucencylightingvolumedim=48; 32,48,64 for performance def 64
 r.translucencyvolumeblur=1; def 1
 r.upscale.quality=3; 0,1,2,3,4 def 3
@@ -766,7 +768,7 @@ r.shadow.virtual.resolutionlodbiasdirectional=0; 0,-0.5,-0.75,-1,-1.5 def -1.5 t
 r.shadow.virtual.resolutionlodbiasdirectionalmoving=0; 0,-0.5,-0.75,-1,-1.5 def -1.5 test
 r.shadow.virtual.resolutionlodbiaslocal=0; 1,0 def 0 test
 r.shadow.virtual.resolutionlodbiaslocalmoving=1; 2,1,0 def 1 test
-r.shadow.virtual.screenraylength=0.015; 0.0075 def 0.015 test
+r.shadow.virtual.screenraylength=0.0075; 0.0075 def 0.015 test
 r.shadow.virtual.smrt.adaptiveraycount=1; def 1 test
 r.shadow.virtual.smrt.raycountdirectional=8; 0,4,8,16 def 8 test
 r.shadow.virtual.smrt.raycountlocal=4; 0,4,8,16 def 8 test
@@ -953,31 +955,30 @@ r.hairstrands.voxelization.virtual.voxelworldsize=0.3; def 0.3
 
 ;info tracemeshsdfs and lumenscene
 ;r.lumen.tracemeshsdfs.tracedistance=180; def 180 test
+;r.lumenscene.directlighting.updatefactor=64; 128,64,32 def 32 test
+;r.lumenscene.radiosity.hemisphereproberesolution=3; 3,4 def 4 test
+;r.lumenscene.radiosity.probespacing=8; 8,4 for performance def 4 test
+;r.lumenscene.radiosity.updatefactor=128; 128,96,64 def 64 test
 r.aoglobaldistancefield.fastcameramode=0; def 0
-r.aoglobaldistancefield.minmeshsdfradius=20; 30,20 def 20 test
+r.aoglobaldistancefield.minmeshsdfradius=30; 30,20 def 20 test
 r.aoglobaldistancefield.recacheclipmapswithpendingstreaming=1; def 1
 r.lumen.reflections.tracemeshsdfs=1; 0 for performance def 1 test
 r.lumen.screenprobegather.tracemeshsdfs=1; 0 for performance def 1 test
-r.lumen.tracemeshsdfs=0; 0 for performance def 0 test
+r.lumen.tracemeshsdfs=1; 0 for performance def 0 test
 r.lumenscene.directlighting.maxlightspertile=8; 2,4,8 def 8 test
 r.lumenscene.directlighting.offscreenshadowing.tracemeshsdfs=0; 0 for performance def 1 test
-r.lumenscene.directlighting.updatefactor=32; 128,64,32 def 32 test
 r.lumenscene.globalsdf.clipmapextent=2500; 1000,1750 def 2500 test
 r.lumenscene.globalsdf.coveredexpandsurfacescale=1; def 1
-r.lumenscene.globalsdf.mixedvegetationcoveragethreshold=0.25; 0.15,0.25,0.35 def 0.25 test
-r.lumenscene.globalsdf.notcoveredexpandsurfacescale=0.6; 0.6,0.7 def 0.6 test
-r.lumenscene.globalsdf.twosideddistancebias=-2; -4,-3 def -2 test
-r.lumenscene.radiosity.hemisphereproberesolution=4; 3,4 def 4
-r.lumenscene.radiosity.probespacing=4; 16,8,4 for performance def 4 test
+r.lumenscene.globalsdf.mixedvegetationcoveragethreshold=0.15; 0.15,0.25,0.35 def 0.25 test
+r.lumenscene.globalsdf.notcoveredexpandsurfacescale=0.7; 0.6,0.7 def 0.6 test
+r.lumenscene.globalsdf.twosideddistancebias=-4; -4,-3 def -2 test
 r.lumenscene.radiosity.temporal.maxframesaccumulated=4; def 4 test
 r.lumenscene.radiosity.temporal=1; def 1 test
-r.lumenscene.radiosity.updatefactor=64; 128,96,64 def 64 test
-r.lumenscene.surfacecache.atlassize=4096; 2048 def 4096 test
 r.lumenscene.surfacecache.cardcapturerefreshfraction=0.125; 0 def 0.125
-r.lumenscene.surfacecache.cardmaxresolution=512; 64 def 512 test
-r.lumenscene.surfacecache.cardmaxtexeldensity=0.2; 0.05 def 0.2 test
-r.lumenscene.surfacecache.cardminresolution=4; 4,3,2,1 def 4 test
-r.lumenscene.surfacecache.cardtexeldensityscale=100; 25 def 100 test
+r.lumenscene.surfacecache.cardmaxresolution=64; 64 def 512 test
+r.lumenscene.surfacecache.cardmaxtexeldensity=0.05; 0.05 def 0.2 test
+r.lumenscene.surfacecache.cardminresolution=1; 4,3,2,1 def 4 test
+r.lumenscene.surfacecache.cardtexeldensityscale=25; 25 def 100 test
 r.lumenscene.surfacecache.meshcardsmergecomponents=0; 0 def 1 test
 
 ;info screenprobegather test
@@ -998,6 +999,7 @@ r.lumen.screenprobegather.maxroughnesstoevaluateroughspecular=0.6; 0.2,0.4,0.6 f
 r.lumen.screenprobegather.maxroughnesstoevaluateroughspecularforfoliage=0.6; 0.2,0.4,0.6 for performance def 0.8 test
 r.lumen.screenprobegather.numadaptiveprobes=8; 16,8 def 8 test
 r.lumen.screenprobegather.radiancecache.gridresolution=48; 24,48 def 48
+r.lumen.screenprobegather.radiancecache.numframestokeepcachedprobes=16; 32,16 def 8 test
 r.lumen.screenprobegather.radiancecache.numprobestotracebudget=100; 100,150,200,300 for performance def 300 test
 r.lumen.screenprobegather.radiancecache.proberesolution=32; 8,16,32 def 32 test
 r.lumen.screenprobegather.radiancecache=1; def 1
@@ -1038,8 +1040,8 @@ r.lumen.reflections.hierarchicalscreentraces.relativedepththickness=0.005; 0.002
 r.lumen.reflections.hiressurface=1; 0 for performance def 1
 r.lumen.reflections.maxbounces=0; 0,1,2 to 8 to 64 for performance def 0 test
 r.lumen.reflections.maxrayintensity=3; 3,10,40 def 100 test
-r.lumen.reflections.maxroughnesstotrace=0.3; 0.1,0.3,0.4 for performance def -1 test
-r.lumen.reflections.maxroughnesstotraceclamp=0.3; 0.1,0.3,0.4 for performance def 1 test
+r.lumen.reflections.maxroughnesstotrace=0.35; 0.1,0.3,0.35,0.4 for performance def -1 test
+r.lumen.reflections.maxroughnesstotraceclamp=0.35; 0.1,0.3,0.35,0.4 for performance def 1 test
 r.lumen.reflections.maxroughnesstotraceforfoliage=0; 0,0.1,0.3 for performance def 0.4 test
 r.lumen.reflections.radiancecache=1; def 0 test
 r.lumen.reflections.roughnessfadelength=0.1; def 0.1
